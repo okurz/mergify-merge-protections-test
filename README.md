@@ -11,11 +11,23 @@ Dependabot changes that need review.
 2. In the Mergify dashboard, enable Merge Protections for this repository.
 3. Create the `merge-fast` label.
 4. Add a second reviewer with write access for the two-approval rows.
-5. Add a GitHub ruleset on `main` that requires the `check` status and lists
-   Mergify as a bypass actor.
+5. Import `ruleset.json` as a branch ruleset on `main`; it requires `check`
+   from GitHub Actions and lets Mergify bypass with `exempt`.
 6. Keep Merge Queue disabled for rows 1-6, 8, and 9; enable it for row 7.
-7. Set the repository default merge method to "Create a merge commit" so the
-   direct auto-merge path is distinguishable from the Dependabot queue path.
+7. Keep merge commits, squash, and rebase allowed; the default is a merge
+   commit, which exposes the direct-path method loss in row 10.
+
+## Ruleset import
+
+1. Open the repository's Settings, then Rules, then Rulesets.
+2. Choose New ruleset, then Import a ruleset.
+3. Select `ruleset.json` and create it.
+4. Confirm the required check is `check` with source GitHub Actions, and that
+   Mergify is a bypass actor with the `exempt` mode.
+5. For row 9, edit the ruleset and add `Mergify Merge Protections` with source
+   Mergify (app ID 10562), test the direct merge, then remove the check again.
+   Keeping it out matches today's `merge` action, which gates only Mergify
+   merges.
 
 ## Test matrix
 
