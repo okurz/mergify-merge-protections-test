@@ -1,0 +1,88 @@
+---
+merge_protections_settings:
+  reporting_method: check-runs
+  post_comment: false
+  auto_merge_conditions:
+    - base = main
+    - or:
+        - "#approved-reviews-by >= 2"
+        - label = merge-fast
+        - author = dependabot[bot]
+
+merge_protections:
+  - name: require review and checks
+    if:
+      - base = main
+      - -label = merge-fast
+      - -author = dependabot[bot]
+    success_conditions:
+      - -label ~= ^acceptance-tests-needed|not-ready
+      - "#check-failure = 0"
+      - "#check-pending = 0"
+      - check-success = check
+      - linear-history
+      - "#approved-reviews-by >= 2"
+      - "#changes-requested-reviews-by = 0"
+      - "#review-requested = 0"
+
+  - name: merge-fast
+    if:
+      - base = main
+      - label = merge-fast
+    success_conditions:
+      - -label ~= ^acceptance-tests-needed|not-ready
+      - "#check-failure = 0"
+      - "#check-pending = 0"
+      - check-success = check
+      - linear-history
+
+  - name: dependabot dependency bump
+    if:
+      - base = main
+      - author = dependabot[bot]
+      - "#commits = 1"
+      - -files ~= ^(?!requirements\.txt$).+
+    success_conditions:
+      - -label ~= ^acceptance-tests-needed|not-ready
+      - "#check-failure = 0"
+      - "#check-pending = 0"
+      - check-success = check
+      - linear-history
+      - "#changes-requested-reviews-by = 0"
+
+  - name: dependabot other
+    if:
+      - base = main
+      - author = dependabot[bot]
+      - or:
+          - "#commits > 1"
+          - files ~= ^(?!requirements\.txt$).+
+    success_conditions:
+      - -label ~= ^acceptance-tests-needed|not-ready
+      - "#check-failure = 0"
+      - "#check-pending = 0"
+      - check-success = check
+      - linear-history
+      - "#approved-reviews-by >= 1"
+      - "#changes-requested-reviews-by = 0"
+
+merge_queue:
+  max_parallel_checks: 1
+  status_comments: none
+  queue_controls_comment: false
+
+queue_rules:
+  - name: dependabot
+    queue_conditions:
+      - base = main
+      - author = dependabot[bot]
+    merge_conditions:
+      - check-success = check
+    merge_method: squash
+
+  - name: default
+    queue_conditions:
+      - base = main
+    merge_conditions:
+      - check-success = check
+    merge_method: merge
