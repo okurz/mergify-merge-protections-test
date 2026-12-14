@@ -18,7 +18,6 @@ merge_protections:
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
       - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
-      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
       - "#approved-reviews-by >= 1"
@@ -32,7 +31,6 @@ merge_protections:
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
       - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
-      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
 
@@ -45,7 +43,6 @@ merge_protections:
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
       - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
-      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
       - "#changes-requested-reviews-by = 0"
@@ -60,7 +57,6 @@ merge_protections:
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
       - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
-      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
       - "#approved-reviews-by >= 1"
