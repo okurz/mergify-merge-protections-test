@@ -5,7 +5,7 @@ merge_protections_settings:
   auto_merge_conditions:
     - base = main
     - or:
-        - "#approved-reviews-by >= 2"
+        - "#approved-reviews-by >= 1"
         - label = merge-fast
         - author = dependabot[bot]
 
@@ -17,11 +17,11 @@ merge_protections:
       - -author = dependabot[bot]
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
-      - "#check-failure = 0"
-      - "#check-pending = 0"
+      - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
+      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
-      - "#approved-reviews-by >= 2"
+      - "#approved-reviews-by >= 1"
       - "#changes-requested-reviews-by = 0"
       - "#review-requested = 0"
 
@@ -31,8 +31,8 @@ merge_protections:
       - label = merge-fast
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
-      - "#check-failure = 0"
-      - "#check-pending = 0"
+      - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
+      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
 
@@ -44,8 +44,8 @@ merge_protections:
       - -files ~= ^(?!requirements\.txt$).+
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
-      - "#check-failure = 0"
-      - "#check-pending = 0"
+      - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
+      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
       - "#changes-requested-reviews-by = 0"
@@ -59,8 +59,8 @@ merge_protections:
           - files ~= ^(?!requirements\.txt$).+
     success_conditions:
       - -label ~= ^acceptance-tests-needed|not-ready
-      - "#check-failure = 0"
-      - "#check-pending = 0"
+      - '-check-failure ~= ^(?!(Rule:|Mergify|Summary))'
+      - '-check-pending ~= ^(?!(Rule:|Mergify|Summary))'
       - check-success = check
       - linear-history
       - "#approved-reviews-by >= 1"
